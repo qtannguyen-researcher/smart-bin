@@ -1,0 +1,12 @@
+ts_server,device_id,seq,waste_type,bin_status,alarm,rssi,qos,distance_m,run_id
+2026-11-29T01:11:52.520,BIN_01,1,tai_che,available,false,-56,0,,interactive
+2026-11-29T01:12:23.341,BIN_01,2,tai_che,available,true,-51,0,,interactive
+2026-11-29T01:12:27.891,BIN_01,3,tai_che,available,true,-51,0,,interactive
+2026-11-29T01:12:37.325,BIN_01,4,tai_che,available,false,-57,0,,interactive
+2026-11-29T01:14:32.257,BIN_01,5,tai_che,available,false,-54,0,,interactive
+2026-11-29T01:14:41.094,BIN_01,6,tai_che,available,true,-55,0,,interactive
+2026-11-29T01:14:53.088,BIN_01,7,tai_che,available,false,-58,0,,interactive
+2026-11-29T01:14:58.153,BIN_01,8,tai_che,available,true,-57,0,,interactive
+2026-11-29T01:14:59.006,BIN_01,9,tai_che,available,true,-58,0,,interactive
+2026-11-29T01:15:01.080,BIN_01,10,tai_che,available,false,-57,0,,interactive
+2026-11-29T01:15:02.895,BIN_01,11,tai_che,available,true,-57,0,,interactive

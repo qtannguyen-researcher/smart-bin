@@ -1,0 +1,8 @@
+[logger 2026-11-29T00:24:35.152] dashboard http://0.0.0.0:18080/
+[logger 2026-11-29T00:24:35.153] nghe smartbin/BIN01/data
+[logger 2026-11-29T00:24:35.419] phien livecheck cu ly 2.0 qos 0
+[logger 2026-11-29T00:24:36.131] trung seq 1; khong tinh them N_received
+[logger 2026-11-29T00:24:37.179] mat broker; thu lai moi 5 giay
+[logger 2026-11-29T00:24:42.182] nghe smartbin/BIN01/data
+[logger 2026-11-29T00:24:43.276] phien smoke_q1 cu ly 2.0 qos 1
+[logger 2026-11-29T00:24:45.245] mat broker; thu lai moi 5 giay

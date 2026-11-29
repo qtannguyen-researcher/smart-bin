@@ -1,0 +1,2 @@
+{"ts": "2026-11-29T00:24:43.172", "event": "process_start", "run_id": "smoke_q1", "seq": 0}
+{"ts": "2026-11-29T00:24:45.100", "event": "link_down", "run_id": "smoke_q1", "seq": 8}

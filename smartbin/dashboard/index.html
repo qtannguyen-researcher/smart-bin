@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smartbin BIN_01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-state="loading">
+  <div class="app">
+    <nav class="rail" aria-label="Smartbin">
+      <a class="mark" href="/" aria-label="Smartbin BIN_01">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 9h16l-1.2 11H5.2L4 9z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 9v11M14.5 9v11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </a>
+      <a class="rail-item is-active" href="/" aria-current="page" title="Giám sát">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M3.5 13.5h9" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-label">Giám sát</span>
+      </a>
+      <a class="rail-item" href="http://127.0.0.1:8090/" title="Camera">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="1.5" y="4" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-label">Camera</span>
+      </a>
+    </nav>
+    <main class="canvas">
+      <header class="title-row">
+        <div>
+          <p class="scope">Smartbin · BIN_01 · phòng lab 192.168.1.12</p>
+          <h1 id="answer">Chưa có vật trong vùng nhận</h1>
+          <p class="finding" id="finding">Đang hỏi logger.</p>
+        </div>
+        <a class="action" href="http://127.0.0.1:8090/">Mở camera</a>
+      </header>
+
+      <section class="hero" aria-label="LCD và đường đo">
+        <div>
+          <h2>LCD 16×2</h2>
+          <div class="lcd" id="lcd" aria-live="polite"><span id="lcd1">SAN SANG        </span>
+<span id="lcd2">DANG NOI MQTT   </span></div>
+          <p class="note" id="buzzer">Còi <strong>tắt</strong>. Nhánh cục bộ không đợi broker.</p>
+        </div>
+        <div class="readings">
+          <h2>Đường đo</h2>
+          <dl>
+            <div><dt>Broker</dt><dd><span class="figure" id="broker">—</span></dd></div>
+            <div><dt>Liên kết nút</dt><dd><span class="figure" id="link">—</span></dd></div>
+            <div><dt>Seq đã phát</dt><dd><span class="figure" id="seq">—</span></dd></div>
+            <div><dt>RSSI lúc phát</dt><dd><span class="figure" id="rssi">—</span><span class="unit" id="rssi-unit"></span></dd></div>
+            <div><dt>RTT gần nhất</dt><dd><span class="figure" id="rtt">—</span><span class="unit" id="rtt-unit"></span></dd></div>
+            <div>
+              <dt>Mất chiều đi</dt>
+              <dd>
+                <span class="figure" id="loss">—</span>
+                <span class="sub" id="loss-sub">chưa phát</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Phiên</dt>
+              <dd>
+                <span class="figure" id="run">—</span>
+                <span class="sub" id="session-meta">chưa gán cự ly</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="bins" aria-label="Ba thùng">
+        <article class="bin" data-bin="huu_co">
+          <div class="bar"></div>
+          <p class="bin-kicker">Thùng xanh</p>
+          <p class="bin-name">Hữu cơ</p>
+          <p class="bin-state">Đứng ngoài</p>
+        </article>
+        <article class="bin" data-bin="tai_che">
+          <div class="bar"></div>
+          <p class="bin-kicker">Thùng vàng</p>
+          <p class="bin-name">Tái chế</p>
+          <p class="bin-state">Đứng ngoài</p>
+        </article>
+        <article class="bin" data-bin="khac">
+          <div class="bar"></div>
+          <p class="bin-kicker">Thùng đỏ</p>
+          <p class="bin-name">Khác</p>
+          <p class="bin-state">Đứng ngoài</p>
+        </article>
+      </section>
+
+      <section class="table-card">
+        <h2>20 sự kiện cuối</h2>
+        <table>
+          <thead>
+            <tr>
+              <th class="name">Loại</th>
+              <th>Thùng</th>
+              <th>Còi</th>
+              <th>Thời điểm</th>
+              <th class="num">Seq</th>
+              <th class="num">RSSI</th>
+              <th class="num">QoS</th>
+            </tr>
+          </thead>
+          <tbody id="events">
+            <tr class="empty-row"><td colspan="7">Chưa có vật nào vào vùng nhận.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

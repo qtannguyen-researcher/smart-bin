@@ -1,0 +1,9 @@
+seq,t_send,t_ack,rtt_ms,ack_timeout,rssi,link,waste_type,bin_status,alarm,qos,distance_m,run_id,rssi_valid
+1,1795886683.282,1795886683.296,13.796,0,-53,up,huu_co,available,0,1,2.000,smoke_q1,1
+2,1795886683.535,1795886683.554,18.648,0,-53,up,tai_che,available,0,1,2.000,smoke_q1,1
+3,1795886683.785,1795886683.802,17.157,0,-53,up,khac,available,0,1,2.000,smoke_q1,1
+4,1795886684.034,1795886684.055,21.241,0,-53,up,huu_co,available,0,1,2.000,smoke_q1,1
+5,1795886684.284,1795886684.340,56.199,0,-53,up,tai_che,available,0,1,2.000,smoke_q1,1
+6,1795886684.534,1795886684.552,18.255,0,-53,up,khac,available,0,1,2.000,smoke_q1,1
+7,1795886684.785,1795886684.804,18.517,0,-53,up,huu_co,available,0,1,2.000,smoke_q1,1
+8,1795886685.035,1795886685.053,17.580,0,-53,up,tai_che,available,0,1,2.000,smoke_q1,1

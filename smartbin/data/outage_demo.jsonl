@@ -1,0 +1,12 @@
+{"ts": "2026-11-29T00:25:34.789", "event": "process_start", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:45.432", "event": "process_start", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:45.435", "event": "link_down", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:50.437", "event": "link_down", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:50.437", "event": "link_up", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:55.440", "event": "link_down", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:55.440", "event": "link_up", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:58.978", "event": "link_down", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:25:59.607", "event": "process_start", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:26:16.076", "event": "link_down", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:26:16.499", "event": "process_start", "run_id": "demo", "seq": 0}
+{"ts": "2026-11-29T00:41:25.820", "event": "link_down", "run_id": "demo", "seq": 3}

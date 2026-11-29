@@ -1,0 +1,16 @@
+[edge 2026-11-29T00:24:35.413] trang camera http://127.0.0.1:18090/[edge 2026-11-29T00:24:35.413] MQTT noi 127.0.0.1:1883
+
+[edge 2026-11-29T00:24:35.420] logger nhan phien livecheck
+Exception in thread edge-stdin:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: _stdin_loop() missing 1 required positional argument: 'node'
+[edge 2026-11-29T00:24:37.179] MQTT mat; thu lai moi 5 giay
+[edge 2026-11-29T00:24:37.300] bo qua publish; lien ket down
+[edge 2026-11-29T00:24:42.182] MQTT noi 127.0.0.1:1883
+[edge 2026-11-29T00:24:42.538] MQTT mat; thu lai moi 5 giay

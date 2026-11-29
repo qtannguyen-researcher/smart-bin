@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460">
+<rect width="100%" height="100%" fill="#171719"/>
+<text x="64" y="22" fill="#ffffff" font-family="Public Sans, sans-serif" font-size="13">RTT trung bình ± SD và RSSI theo cự ly</text>
+<text x="64" y="448" fill="#8a8c92" font-family="Public Sans, sans-serif" font-size="12">Nét liền QoS 0. Nét đứt QoS 1. Mẫu ACK timeout không có trên hình.</text>
+<text x="16" y="48" fill="#8a8c92" font-family="Public Sans, sans-serif" font-size="12">ms</text>
+<line x1="64" y1="186" x2="880" y2="186" stroke="#2a2a2e" stroke-width="1"/>
+<line x1="472.0" y1="36" x2="472.0" y2="186" stroke="#222224" stroke-width="1"/>
+<text x="472.0" y="202" fill="#8a8c92" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">2 m</text>
+<text x="16" y="234" fill="#8a8c92" font-family="Public Sans, sans-serif" font-size="12">dBm</text>
+<line x1="64" y1="372" x2="880" y2="372" stroke="#2a2a2e" stroke-width="1"/>
+<line x1="472.0" y1="222" x2="472.0" y2="372" stroke="#222224" stroke-width="1"/>
+<text x="472.0" y="388" fill="#8a8c92" font-family="IBM Plex Mono, monospace" font-size="11" text-anchor="middle">2 m</text>
+<circle cx="472.0" cy="143.8" r="3" fill="#f2f2f3"/>
+<line x1="472.0" y1="163.2" x2="472.0" y2="124.4" stroke="#f2f2f3" stroke-width="1"/>
+<circle cx="472.0" cy="111.0" r="3" fill="#f2f2f3"/>
+<line x1="472.0" y1="168.7" x2="472.0" y2="53.3" stroke="#f2f2f3" stroke-width="1"/>
+<circle cx="472.0" cy="239.3" r="3" fill="#f2f2f3"/>
+<circle cx="472.0" cy="354.7" r="3" fill="#f2f2f3"/>
+</svg>

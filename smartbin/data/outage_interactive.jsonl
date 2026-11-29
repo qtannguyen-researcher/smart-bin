@@ -1,0 +1,12 @@
+{"ts": "2026-11-29T00:41:25.817", "event": "process_start", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T00:43:40.240", "event": "link_down", "run_id": "interactive", "seq": 7}
+{"ts": "2026-11-29T00:43:44.074", "event": "process_start", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T00:45:48.887", "event": "link_down", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T00:45:53.889", "event": "link_up", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T00:54:29.513", "event": "link_down", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T00:54:34.824", "event": "process_start", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T01:02:53.823", "event": "link_down", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T01:02:58.406", "event": "process_start", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T01:24:25.903", "event": "link_down", "run_id": "interactive", "seq": 11}
+{"ts": "2026-11-29T01:24:26.593", "event": "process_start", "run_id": "interactive", "seq": 0}
+{"ts": "2026-11-29T01:28:52.916", "event": "link_down", "run_id": "interactive", "seq": 0}

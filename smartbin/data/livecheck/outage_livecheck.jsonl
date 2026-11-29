@@ -1,0 +1,6 @@
+{"ts": "2026-11-29T00:24:35.410", "event": "process_start", "run_id": "livecheck", "seq": 0}
+{"ts": "2026-11-29T00:24:37.179", "event": "link_down", "run_id": "livecheck", "seq": 4}
+{"ts": "2026-11-29T00:24:37.299", "event": "local_classify", "run_id": "livecheck", "waste_type": "tai_che", "alarm": false, "seq": 4}
+{"ts": "2026-11-29T00:24:37.300", "event": "publish_skipped", "run_id": "livecheck", "waste_type": "tai_che", "seq": 4}
+{"ts": "2026-11-29T00:24:42.182", "event": "link_up", "run_id": "livecheck", "seq": 4}
+{"ts": "2026-11-29T00:24:42.537", "event": "link_down", "run_id": "livecheck", "seq": 5}

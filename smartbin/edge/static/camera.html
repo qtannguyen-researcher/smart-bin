@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera · Smartbin BIN_01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="rail" aria-label="Smartbin">
+      <a class="mark" href="http://127.0.0.1:18080/" aria-label="Smartbin BIN_01">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M4 9h16l-1.2 11H5.2L4 9z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 9V6.5a4 4 0 0 1 8 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.5 9v11M14.5 9v11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </a>
+      <a class="rail-item" href="http://127.0.0.1:18080/" title="Giám sát">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="1.5" y="2.5" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M3.5 13.5h9" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-label">Giám sát</span>
+      </a>
+      <a class="rail-item is-active" href="/" aria-current="page" title="Camera">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="1.5" y="4" width="13" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="rail-label">Camera</span>
+      </a>
+    </nav>
+    <main class="canvas">
+      <header class="title-row">
+        <div>
+          <p class="scope">Smartbin · BIN_01 · camera 192.168.1.7</p>
+          <h1 id="answer">Vật này vào thùng nào?</h1>
+          <p class="finding" id="finding">Mô hình đang tải. Nền không gửi bản tin. Vật ổn định mới được ghi một lần.</p>
+        </div>
+        <a class="action" href="http://127.0.0.1:18080/">Mở giám sát</a>
+      </header>
+      <section class="split">
+        <div>
+          <h2>Luồng :81</h2>
+          <div class="stream">
+            <img id="stream" alt="Luồng hình camera OhStem" src="http://192.168.1.7:81/stream">
+          </div>
+          <p class="note" id="stream-error" hidden>Không xem được luồng 192.168.1.7:81. Camera giữ nguyên firmware.</p>
+          <h2>Nhận dạng</h2>
+          <p class="note" id="ai-status">Đang tải mô hình.</p>
+          <div id="ai-bars"></div>
+        </div>
+        <div class="controls">
+          <h2>Quyết định</h2>
+          <button class="bin-btn" type="button" data-command="huu_co">
+            <span class="bin-kicker">Thùng xanh</span>
+            <span class="bin-name">Hữu cơ</span>
+          </button>
+          <button class="bin-btn" type="button" data-command="tai_che">
+            <span class="bin-kicker">Thùng vàng</span>
+            <span class="bin-name">Tái chế</span>
+          </button>
+          <button class="bin-btn" type="button" data-command="khac">
+            <span class="bin-kicker">Thùng đỏ</span>
+            <span class="bin-name">Khác</span>
+          </button>
+          <form class="model" id="model">
+            <span class="bin-kicker">Nhãn Teachable Machine</span>
+            <label><input type="radio" name="model" value="huu_co"><span>Hữu cơ</span></label>
+            <label><input type="radio" name="model" value="tai_che" checked><span>Tái chế</span></label>
+            <label><input type="radio" name="model" value="khac"><span>Khác</span></label>
+            <button class="text-btn" type="submit">Đúng, gửi nhãn này</button>
+          </form>
+          <div class="row-actions">
+            <button type="button" data-command="alarm">Còi</button>
+            <button type="button" data-command="full">Đầy</button>
+            <button type="button" data-command="available">Còn chỗ</button>
+          </div>
+          <div class="lcd" id="lcd" aria-live="polite"><span id="lcd1">SAN SANG        </span>
+<span id="lcd2">DANG NOI MQTT   </span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.4/dist/teachablemachine-image.min.js"></script>
+  <script>
+    const finding = document.querySelector("#finding");
+    const lcd1 = document.querySelector("#lcd1");
+    const lcd2 = document.querySelector("#lcd2");
+    const stream = document.querySelector("#stream");
+    const streamError = document.querySelector("#stream-error");
+    const names = { huu_co: "Hữu cơ", tai_che: "Tái chế", khac: "Khác" };
+    const MODEL = "https://teachablemachine.withgoogle.com/models/uUg-HVyPX/";
+    const CAPTURE = "http://192.168.1.7/capture";
+    const LABEL = { TAICHE: "Tái chế", KHONGTAICHE: "Không tái chế", NGUYHAI: "Nguy hại", NEN: "Nền" };
+    const ACTION = {
+      TAICHE: { command: "tai_che", alarm: false, text: "Tái chế, thùng vàng." },
+      KHONGTAICHE: { command: "khac", alarm: false, text: "Không tái chế, thùng đỏ." },
+      NGUYHAI: { command: "khac", alarm: true, text: "Nguy hại. Còi bật, ghi loại khác." },
+    };
+    const aiStatus = document.querySelector("#ai-status");
+    const aiBars = document.querySelector("#ai-bars");
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    let aiModel = null;
+    let recent = [];
+    let armed = true;
+    let sending = false;
+
+    stream.addEventListener("error", () => {
+      streamError.hidden = false;
+    });
+
+    async function send(command, alarm = false, note = "") {
+      const response = await fetch("/event", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ command, alarm }),
+      });
+      const body = await response.json();
+      if (body.lcd1) lcd1.textContent = body.lcd1;
+      if (body.lcd2) lcd2.textContent = body.lcd2;
+      if (body.reason === "debounce") finding.textContent = "Bỏ sự kiện lặp trong cửa sổ lọc nhiễu.";
+      else if (body.reason === "measuring") finding.textContent = "Đang đo. Camera không chen thêm bản tin.";
+      else if (body.reason === "unknown") finding.textContent = "Loại không xác định. Còi bật, không phát MQTT.";
+      else if (body.accepted) finding.textContent = note || `Đã xếp ${names[body.waste_type] || command}. LCD cập nhật trước mạng.`;
+      else finding.textContent = body.reason || "Không nhận lệnh.";
+    }
+
+    document.querySelectorAll("[data-command]").forEach((button) => {
+      button.addEventListener("click", () => send(button.dataset.command));
+    });
+    document.querySelector("#model").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const chosen = new FormData(event.target).get("model");
+      if (chosen) send(String(chosen), false);
+    });
+
+    function drawBars(predictions, top) {
+      aiBars.replaceChildren(...predictions.map((item) => {
+        const row = document.createElement("div");
+        row.className = "ai-row" + (item.className === top ? " is-top" : "");
+        const name = document.createElement("span");
+        name.textContent = LABEL[item.className] || item.className;
+        const track = document.createElement("span");
+        track.className = "ai-track";
+        const fill = document.createElement("span");
+        fill.className = "ai-fill";
+        fill.style.width = `${Math.round(item.probability * 100)}%`;
+        track.appendChild(fill);
+        const pct = document.createElement("span");
+        pct.className = "num";
+        pct.textContent = `${Math.round(item.probability * 100)}%`;
+        row.append(name, track, pct);
+        return row;
+      }));
+    }
+
+    async function consider(predictions) {
+      const top = predictions.reduce((best, item) => item.probability > best.probability ? item : best);
+      drawBars(predictions, top.className);
+      recent.push(top.className);
+      if (recent.length > 3) recent.shift();
+      const stable = recent.length === 3 && recent.every((label) => label === top.className);
+      if (!stable) return;
+      if (top.className === "NEN") {
+        armed = true;
+        aiStatus.textContent = "Nền. Sẵn sàng nhận vật mới.";
+        return;
+      }
+      const action = ACTION[top.className];
+      if (!action) {
+        aiStatus.textContent = `Lớp ${top.className} không có trong ba thùng.`;
+        return;
+      }
+      if (top.probability < 0.7) {
+        aiStatus.textContent = `${LABEL[top.className]} ${Math.round(top.probability * 100)}%, dưới 70%.`;
+        return;
+      }
+      aiStatus.textContent = `${LABEL[top.className]} ${Math.round(top.probability * 100)}%.`;
+      if (!armed || sending) return;
+      armed = false;
+      sending = true;
+      try {
+        await send(action.command, action.alarm, action.text);
+      } finally {
+        sending = false;
+      }
+    }
+
+    function nextFrame() {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.onload = async () => {
+        canvas.width = image.naturalWidth || image.width;
+        canvas.height = image.naturalHeight || image.height;
+        context.drawImage(image, 0, 0);
+        try {
+          await consider(await aiModel.predict(canvas));
+        } catch (error) {
+          aiStatus.textContent = "Không đọc được điểm ảnh để nhận dạng.";
+        }
+        setTimeout(nextFrame, 700);
+      };
+      image.onerror = () => {
+        aiStatus.textContent = "Không lấy được ảnh từ 192.168.1.7/capture.";
+        setTimeout(nextFrame, 1500);
+      };
+      image.src = `${CAPTURE}?_cb=${Date.now()}`;
+    }
+
+    async function startModel() {
+      if (!window.tmImage) {
+        aiStatus.textContent = "Không tải được thư viện Teachable Machine.";
+        return;
+      }
+      try {
+        aiModel = await tmImage.load(`${MODEL}model.json`, `${MODEL}metadata.json`);
+        aiStatus.textContent = "Mô hình sẵn sàng. Đưa vật vào khung.";
+        nextFrame();
+      } catch (error) {
+        aiStatus.textContent = "Không tải được mô hình uUg-HVyPX.";
+      }
+    }
+    startModel();
+
+    async function tick() {
+      try {
+        const state = await (await fetch("/state", { cache: "no-store" })).json();
+        if (state.camera_stream && stream.src !== state.camera_stream) stream.src = state.camera_stream;
+        if (state.lcd1) lcd1.textContent = state.lcd1;
+        if (state.lcd2) lcd2.textContent = state.lcd2;
+      } catch (error) {
+        finding.textContent = "Nút biên không trả lời.";
+      }
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>

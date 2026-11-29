@@ -1,0 +1,4 @@
+seq,t_send,t_ack,rtt_ms,ack_timeout,rssi,link,waste_type,bin_status,alarm,qos,distance_m,run_id,rssi_valid
+1,1795886783.845,1795886783.863,17.788,0,-52,up,huu_co,available,0,0,2.000,demo,1
+2,1795886784.358,1795886784.372,13.968,0,-53,up,tai_che,available,0,0,2.000,demo,1
+3,1795886784.887,1795886784.903,16.465,0,-52,up,khac,available,0,0,2.000,demo,1

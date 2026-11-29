@@ -1,0 +1,4 @@
+ts_server,device_id,seq,waste_type,bin_status,alarm,rssi,qos,distance_m,run_id
+2026-11-29T00:26:23.859,BIN_01,1,huu_co,available,false,-52,0,2.0,demo
+2026-11-29T00:26:24.370,BIN_01,2,tai_che,available,false,-53,0,2.0,demo
+2026-11-29T00:26:24.900,BIN_01,3,khac,available,false,-52,0,2.0,demo
